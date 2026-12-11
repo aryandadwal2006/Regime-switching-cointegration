@@ -11,7 +11,7 @@ def test_hmm_probability_and_transition_invariants():
     )
     probabilities = model.predict_proba(frame["spread"].to_numpy())
 
-    assert probabilities.shape == (5_000, 2)
+    assert probabilities.shape == (2_500, 2)
     np.testing.assert_allclose(probabilities.sum(axis=1), 1.0, atol=1e-10)
     assert np.all(probabilities >= 0.0)
     np.testing.assert_allclose(
@@ -29,7 +29,7 @@ def test_filtered_probabilities_do_not_use_future_observations():
     model = SwitchingARHMM(max_iter=100).fit(values[:800])
     full = model.predict_proba(values)
     prefix = model.predict_proba(values[:800])
-    np.testing.assert_allclose(full[:1_000], prefix, atol=1e-10)
+    np.testing.assert_allclose(full[:800], prefix, atol=1e-10)
 
 
 def test_model_rejects_non_finite_data():
