@@ -98,7 +98,7 @@ class SwitchingARHMM:
         xi = np.exp(log_xi)
         return gamma, xi, float(scales.sum())
 
-    def fit(self, spread: np.ndarray) -> "SwitchingARHMM":
+    def fit(self, spread: np.ndarray) -> SwitchingARHMM:
         """Fit parameters by deterministic Baum-Welch maximum likelihood."""
         values = self._validate_spread(spread)
         base_scale = max(float(np.std(np.diff(values))), np.sqrt(self.variance_floor))
