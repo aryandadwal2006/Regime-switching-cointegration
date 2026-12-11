@@ -88,16 +88,14 @@ class SwitchingARHMM:
         log_gamma -= logsumexp(log_gamma, axis=1, keepdims=True)
         gamma = np.exp(log_gamma)
 
-        xi = np.empty((max(n_obs - 1, 0), n_states, n_states), dtype=float)
-        for t in range(n_obs - 1):
-            log_xi = (
-                log_alpha[t][:, None]
-                + log_transition
-                + log_emissions[t + 1][None, :]
-                + log_beta[t + 1][None, :]
-            )
-            log_xi -= logsumexp(log_xi)
-            xi[t] = np.exp(log_xi)
+        log_xi = (
+            log_alpha[:-1, :, None]
+            + log_transition[None, :, :]
+            + log_emissions[1:, None, :]
+            + log_beta[1:, None, :]
+        )
+        log_xi -= logsumexp(log_xi, axis=(1, 2), keepdims=True)
+        xi = np.exp(log_xi)
         return gamma, xi, float(scales.sum())
 
     def fit(self, spread: np.ndarray) -> "SwitchingARHMM":
