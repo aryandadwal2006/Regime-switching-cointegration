@@ -78,9 +78,9 @@ def backtest_mean_reversion(
                 position = -1.0
             elif z_value <= -entry_z:
                 position = 1.0
-        elif position > 0.0 and z_value >= -exit_z:
-            position = 0.0
-        elif position < 0.0 and z_value <= exit_z:
+        elif (position > 0.0 and z_value >= -exit_z) or (
+            position < 0.0 and z_value <= exit_z
+        ):
             position = 0.0
         positions[t] = position
 
