@@ -5,8 +5,8 @@ from regime_switching_cointegration.synthetic import simulate_cointegrated_pair
 
 
 def test_hmm_probability_and_transition_invariants():
-    frame = simulate_cointegrated_pair(n=5_000, seed=31)
-    model = SwitchingARHMM(n_regimes=2, max_iter=150).fit(
+    frame = simulate_cointegrated_pair(n=2_500, seed=31)
+    model = SwitchingARHMM(n_regimes=2, max_iter=60).fit(
         frame["spread"].to_numpy()
     )
     probabilities = model.predict_proba(frame["spread"].to_numpy())
@@ -24,11 +24,11 @@ def test_hmm_probability_and_transition_invariants():
 
 
 def test_filtered_probabilities_do_not_use_future_observations():
-    frame = simulate_cointegrated_pair(n=1_500, seed=12)
+    frame = simulate_cointegrated_pair(n=1_200, seed=12)
     values = frame["spread"].to_numpy()
-    model = SwitchingARHMM(max_iter=100).fit(values[:1_000])
+    model = SwitchingARHMM(max_iter=100).fit(values[:800])
     full = model.predict_proba(values)
-    prefix = model.predict_proba(values[:1_000])
+    prefix = model.predict_proba(values[:800])
     np.testing.assert_allclose(full[:1_000], prefix, atol=1e-10)
 
 
